@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashleigh Chiwaya — Event Producer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige:      #F2E8D5;
+    --beige-dark: #E8D9BF;
+    --beige-deep: #D4C4A0;
+    --pink:       #D4717A;
+    --pink-light: #EAA8AF;
+    --pink-pale:  #F5DDE0;
+    --green:      #4A7B5F;
+    --green-light:#7CAF8F;
+    --green-pale: #D6E8DC;
+    --brown:      #3A2E22;
+    --brown-mid:  #6B5744;
+    --text:       #2C2218;
+    --text-muted: #8A7A6A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--beige);
+    color: var(--text);
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none;
+  }
+  .cursor-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--pink);
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid var(--green);
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s, height 0.2s, border-color 0.2s;
+    position: absolute; top: 0; left: 0;
+  }
+  body:has(a:hover) .cursor-ring,
+  body:has(button:hover) .cursor-ring {
+    width: 56px; height: 56px;
+    border-color: var(--pink);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 3rem;
+    background: transparent;
+    transition: background 0.4s, padding 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(242, 232, 213, 0.94);
+    backdrop-filter: blur(12px);
+    padding: 0.9rem 3rem;
+    box-shadow: 0 1px 24px rgba(58,46,34,0.07);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--brown);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brown-mid); text-decoration: none;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1.5px;
+    background: var(--pink);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--brown); }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 3.5rem 5rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1.6rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 7vw, 7.5rem);
+    font-weight: 900; line-height: 0.95;
+    color: var(--brown);
+    margin-bottom: 2rem;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic; color: var(--pink);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.7;
+    color: var(--brown-mid); max-width: 400px;
+    margin-bottom: 3rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: var(--green);
+    color: #fff; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: none;
+    transition: background 0.25s, transform 0.2s;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-cta:hover { background: var(--brown); transform: translateY(-2px); }
+  .hero-cta svg { transition: transform 0.2s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--pink-pale);
+  }
+
+  .hero-blob {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 60% 40%, var(--pink-light) 0%, var(--pink-pale) 55%, var(--beige-dark) 100%);
+  }
+
+  .hero-text-big {
+    position: absolute; bottom: 3rem; right: -0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 12vw, 14rem);
+    font-weight: 900; font-style: italic;
+    color: rgba(212,113,122,0.12);
+    line-height: 1; user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 4rem; left: 3rem;
+    display: flex; flex-direction: column; gap: 1.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700; line-height: 1;
+    color: var(--brown);
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--brown-mid); margin-top: 0.2rem;
+  }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--pink), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 8rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+
+  .about-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 1.2rem;
+  }
+
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--brown); margin-bottom: 2rem;
+  }
+
+  .about-heading span { color: var(--green); font-style: italic; }
+
+  .about-body {
+    font-size: 1rem; line-height: 1.8; font-weight: 300;
+    color: var(--brown-mid); margin-bottom: 2.5rem;
+  }
+
+  .about-body p + p { margin-top: 1.2rem; }
+
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tag {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--beige-deep);
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.06em; color: var(--brown-mid);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { background: var(--green-pale); border-color: var(--green-light); color: var(--green); }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card {
+    background: var(--brown);
+    padding: 3rem;
+    position: relative;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px;
+    border: 2px solid var(--pink-light);
+    z-index: -1;
+  }
+
+  .about-card-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-style: italic; font-weight: 400;
+    line-height: 1.5; color: var(--beige);
+    margin-bottom: 2rem;
+  }
+
+  .about-card-quote::before {
+    content: '"';
+    display: block; font-size: 4rem; line-height: 0.7;
+    color: var(--pink); margin-bottom: 1rem;
+  }
+
+  .about-card-attr {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--green-light);
+  }
+
+  /* ── EVENTS ── */
+  #events {
+    background: var(--beige-dark);
+    padding: 8rem 3rem;
+  }
+
+  .section-header {
+    max-width: 1300px; margin: 0 auto 4rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    font-weight: 700; color: var(--brown); line-height: 1.1;
+  }
+
+  .events-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5px; background: var(--beige-deep);
+  }
+
+  .event-card {
+    background: var(--beige);
+    padding: 3rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: none;
+  }
+
+  .event-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--pink-pale);
+    transform: translateY(101%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+  }
+
+  .event-card:hover::after { transform: translateY(0); }
+
+  .event-card > * { position: relative; z-index: 1; }
+
+  .event-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900; font-style: italic;
+    color: var(--beige-deep); line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.3s;
+  }
+  .event-card:hover .event-num { color: var(--pink-light); }
+
+  .event-tags-row {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .event-tag {
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    background: var(--green-pale); color: var(--green);
+  }
+
+  .event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--brown); line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .event-desc {
+    font-size: 0.92rem; line-height: 1.7; font-weight: 300;
+    color: var(--brown-mid);
+  }
+
+  /* ── STORY / TIMELINE ── */
+  #story {
+    padding: 8rem 3rem;
+    max-width: 1300px; margin: 0 auto;
+  }
+
+  .story-inner {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 6rem; align-items: start;
+  }
+
+  .story-sticky { position: sticky; top: 8rem; }
+
+  .story-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--brown); margin-bottom: 1.5rem;
+  }
+
+  .story-heading em { color: var(--pink); font-style: italic; }
+
+  .story-sub {
+    font-size: 0.95rem; line-height: 1.7; font-weight: 300;
+    color: var(--brown-mid);
+  }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid; grid-template-columns: 1px 1fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+
+  .timeline-line {
+    background: var(--beige-deep);
+    position: relative;
+  }
+
+  .timeline-dot {
+    position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--pink);
+    box-shadow: 0 0 0 4px var(--beige), 0 0 0 6px var(--pink-light);
+  }
+
+  .timeline-content {
+    padding-top: 0.1rem;
+  }
+
+  .timeline-label {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--green); margin-bottom: 0.6rem;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--brown); margin-bottom: 0.7rem;
+  }
+
+  .timeline-body {
+    font-size: 0.9rem; line-height: 1.7; font-weight: 300;
+    color: var(--brown-mid);
+  }
+
+  /* ── SKILLS ── */
+  #skills {
+    background: var(--brown);
+    padding: 8rem 3rem;
+  }
+
+  .skills-inner {
+    max-width: 1300px; margin: 0 auto;
+  }
+
+  .skills-inner .section-label { color: var(--pink-light); }
+  .skills-inner .section-title { color: var(--beige); }
+
+  .skills-grid {
+    margin-top: 4rem;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.06);
+  }
+
+  .skill-block {
+    background: var(--brown);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    cursor: none;
+  }
+  .skill-block:hover { background: #4A3828; }
+
+  .skill-icon {
+    font-size: 1.8rem; margin-bottom: 1.2rem;
+  }
+
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--beige); margin-bottom: 0.7rem;
+  }
+
+  .skill-desc {
+    font-size: 0.87rem; line-height: 1.6; font-weight: 300;
+    color: rgba(242, 232, 213, 0.6);
+  }
+
+  /* ── COMMUNITY ── */
+  #community {
+    padding: 8rem 3rem;
+  }
+
+  .community-inner {
+    max-width: 1300px; margin: 0 auto;
+  }
+
+  .community-grid {
+    margin-top: 4rem;
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .community-card {
+    padding: 2.5rem;
+    border: 1px solid var(--beige-deep);
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s;
+    cursor: none;
+  }
+
+  .community-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--green);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s ease;
+  }
+  .community-card:hover::before { transform: scaleY(1); transform-origin: top; }
+  .community-card:hover { border-color: var(--green-light); }
+
+  .community-card-icon {
+    font-size: 1.6rem; margin-bottom: 1rem;
+  }
+
+  .community-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--brown); margin-bottom: 0.6rem;
+  }
+
+  .community-card-body {
+    font-size: 0.88rem; line-height: 1.65; font-weight: 300;
+    color: var(--brown-mid);
+  }
+
+  /* ── CONTACT / CTA ── */
+  #contact {
+    background: var(--green);
+    padding: 8rem 3rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'CONNECT';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 20vw; font-weight: 900; font-style: italic;
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap; user-select: none;
+    line-height: 1;
+  }
+
+  .contact-inner { position: relative; z-index: 1; }
+
+  .contact-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--green-pale); margin-bottom: 1.2rem;
+  }
+
+  .contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900; font-style: italic;
+    color: var(--beige); line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-sub {
+    font-size: 1rem; font-weight: 300;
+    color: rgba(242, 232, 213, 0.8);
+    max-width: 500px; margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+
+  .contact-btn {
+    display: inline-block;
+    padding: 1.1rem 3rem;
+    background: var(--beige);
+    color: var(--green);
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, transform 0.2s;
+    cursor: none;
+  }
+  .contact-btn:hover {
+    background: var(--brown);
+    color: var(--beige);
+    transform: translateY(-2px);
+  }
+
+  .contact-meta {
+    margin-top: 3rem;
+    font-size: 0.8rem; letter-spacing: 0.1em;
+    color: rgba(242, 232, 213, 0.5);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown);
+    padding: 2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--beige-dark);
+  }
+
+  .footer-note {
+    font-size: 0.75rem; color: rgba(242, 232, 213, 0.35);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 320px; }
+    .hero-stats { display: none; }
+    #about, .story-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { order: -1; }
+    .events-grid, .skills-grid, .community-grid { grid-template-columns: 1fr; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.4rem; }
+    #hero .hero-left { padding: 6rem 1.5rem 3rem; }
+    #about, #events, #story, #skills .skills-inner, #community .community-inner, #contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+
+<!-- Nav -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">AC</a>
+  <ul class="nav-links">
+    <li><a href="#about">Home</a></li>
+    <li><a href="marketing.html">My Work</a></li>
+    <li><a href="story.html"> Ashleigh's Story</a></li>
+    <li><a href="nuly-rootd.html">Nuly Root'd</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Event Producer · Boston, MA</p>
+    <h1 class="hero-name">
+      Ashleigh<br>
+      <em>Chiwaya.</em>
+    </h1>
+    <p class="hero-tagline">
+      I don't just plan events — I create the conditions for people to feel seen, connected, and inspired.
+    </p>
+    <a href="marketing.html" class="hero-cta">
+      See My Work
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-blob"></div>
+    <div class="hero-text-big">Events.</div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">4+</span>
+        <span class="stat-label">Years at Northeastern</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Event Attendees</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="reveal">
+    <p class="about-label">Ashleigh Chiwaya</p>
+    <h2 class="about-heading">
+      A producer who<br>
+      <span>researches first,</span><br>
+      executes always.
+    </h2>
+    <div class="about-body">
+      <p>Hi, I'm Ashleigh Chiwaya, a graduating senior at Northeastern University studying Data Science and Psychology, and a deeply intentional person who believes that the best communities are built on purpose, not by accident.</p>
+      <p>My work is rooted in a simple conviction: that everyone deserves spaces where they feel like they belong. Spaces that advance communities socially, economically, and meaningfully. I bring that belief into everything I do, with strong organizational instincts, a genuine love for people, and a network built on trust.</p>
+      <p>I'm looking for my next opportunity to produce events of real substance, work that uplifts marginalized communities and adds to the culture of community here in Boston. Throughout this portfolio, you'll see the different ways I've been doing exactly that. Welcome, I hope it speaks for itself. </p>
+
+    </div>
+    <div class="about-tags">
+      <span class="tag">Event Production</span>
+      <span class="tag">Community Building</span>
+      <span class="tag">Research & Strategy</span>
+      <span class="tag">Project Management</span>
+      <span class="tag">Excel & Google Suite</span>
+      <span class="tag">Vendor Relations</span>
+      <span class="tag">Entrepreneurship</span>
+    </div>
+  </div>
+
+  <div class="about-visual reveal reveal-delay-2">
+    <div class="about-card">
+      <p class="about-card-quote">
+        A dream without a plan is just a wish, and my plans are a work of art in and of themselves.
+      </p>
+      <p class="about-card-attr">Northeastern University · Class of 2025</p>
+    </div>
+
+  </div>
+  <a href="marketing.html" style="
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-style: italic;
+  color: var(--green);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--pink);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+" onmouseover="this.style.color='var(--pink)'; this.style.borderColor='var(--green)'"
+   onmouseout="this.style.color='var(--green)'; this.style.borderColor='var(--pink)'">
+  Click Here: See my work ✦
+</a>
+</section>
+
+
+
+<!-- Skills -->
+<section id="skills">
+  <div class="skills-inner">
+    <div class="reveal">
+      <p class="section-label">Capabilities</p>
+      <h2 class="section-title" style="color: var(--beige);">What I Bring</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block reveal">
+        <div class="skill-icon">📋</div>
+        <h3 class="skill-name">Project Management</h3>
+        <p class="skill-desc">Managing projects from start to finish across multiple simultaneous productions. Notion, timelines, run-of-shows, budgets, and scopes of work.</p>
+      </div>
+      <div class="skill-block reveal reveal-delay-1">
+        <div class="skill-icon">💡</div>
+        <h3 class="skill-name">Creative Strategy</h3>
+        <p class="skill-desc">Generating inspiring, innovative ideas for clients. From concept through creative brief, directing photography style, imagery, typography, and iconography.</p>
+      </div>
+      <div class="skill-block reveal reveal-delay-2">
+        <div class="skill-icon">🤝</div>
+        <h3 class="skill-name">Vendor & Partner Relations</h3>
+        <p class="skill-desc">Maintaining databases of vendors and freelancers, delegating effectively, and building relationships that make community programming actually work.</p>
+      </div>
+      <div class="skill-block reveal reveal-delay-1">
+        <div class="skill-icon">🔬</div>
+        <h3 class="skill-name">Research & Insights</h3>
+        <p class="skill-desc">Conducting audience research, identifying community needs, and translating data into programming decisions. Driven by curiosity and real-world feedback.</p>
+      </div>
+      <div class="skill-block reveal reveal-delay-2">
+        <div class="skill-icon">🎤</div>
+        <h3 class="skill-name">Live Hosting & Facilitation</h3>
+        <p class="skill-desc">Comfortable as both the producer behind the curtain and the host in front of the room. Calm under pressure, adaptable in the moment.</p>
+      </div>
+      <div class="skill-block reveal reveal-delay-3">
+        <div class="skill-icon">📍</div>
+        <h3 class="skill-name">Place-Based Programming</h3>
+        <p class="skill-desc">Creating spaces where communities feel represented and activated. Deeply passionate about making cities more engaging, inclusive, and alive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- More Pages Teaser -->
+<section id="more" style="padding: 8rem 3rem; background: var(--beige-dark);">
+  <div style="max-width:1300px; margin:0 auto;">
+    <div class="reveal">
+      <p class="section-label">Explore More</p>
+      <h2 class="section-title" style="margin-bottom:3rem;">There's more to the story.</h2>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:1.5rem;">
+
+      <!-- Story card -->
+      <a href="story.html" style="text-decoration:none; cursor:none;" class="reveal">
+        <div style="background:var(--brown); padding:3rem; height:100%; position:relative; overflow:hidden; transition:transform 0.25s;">
+          <div style="font-size:3rem; font-family:'Playfair Display',serif; font-weight:900; font-style:italic; color:rgba(255,255,255,0.07); position:absolute; top:1rem; right:1.5rem; line-height:1;">01</div>
+          <p style="font-size:0.7rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--pink-light); margin-bottom:1rem;">Background</p>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--beige); line-height:1.2; margin-bottom:1rem;">My Story &amp;<br>Timeline</h3>
+          <p style="font-size:0.88rem; line-height:1.65; font-weight:300; color:rgba(242,232,213,0.6); margin-bottom:2rem;">From startup co-founder to student leader — every layer of my background feeds directly into how I produce.</p>
+          <span style="font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--pink-light);">Read Full Story →</span>
+        </div>
+      </a>
+
+      <!-- Nuly Root'd card -->
+      <a href="nuly-rootd.html" style="text-decoration:none; cursor:none;" class="reveal reveal-delay-1">
+        <div style="background:#2D4A38; padding:3rem; height:100%; position:relative; overflow:hidden; transition:transform 0.25s;">
+          <div style="font-size:3rem; font-family:'Playfair Display',serif; font-weight:900; font-style:italic; color:rgba(255,255,255,0.07); position:absolute; top:1rem; right:1.5rem; line-height:1;">02</div>
+          <p style="font-size:0.7rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:var(--green-light); margin-bottom:1rem;">Venture</p>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--beige); line-height:1.2; margin-bottom:1rem;">Nuly Root'd —<br>Co-Founder</h3>
+          <p style="font-size:0.88rem; line-height:1.65; font-weight:300; color:rgba(242,232,213,0.6); margin-bottom:2rem;">A beauty supply vending machine venture serving students of color on college campuses. $20K raised. Still growing.</p>
+          <span style="font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--green-light);">See the Venture →</span>
+        </div>
+      </a>
+
+      <!-- Marketing card -->
+      <a href="marketing.html" style="text-decoration:none; cursor:none;" class="reveal reveal-delay-2">
+        <div style="background:var(--pink); padding:3rem; height:100%; position:relative; overflow:hidden; transition:transform 0.25s;">
+          <div style="font-size:3rem; font-family:'Playfair Display',serif; font-weight:900; font-style:italic; color:rgba(255,255,255,0.15); position:absolute; top:1rem; right:1.5rem; line-height:1;">03</div>
+          <p style="font-size:0.7rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:1rem;">Creative Work</p>
+          <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:white; line-height:1.2; margin-bottom:1rem;">Marketing &amp;<br>PR Work</h3>
+          <p style="font-size:0.88rem; line-height:1.65; font-weight:300; color:rgba(255,255,255,0.75); margin-bottom:2rem;">As Program and PR Chair across multiple roles — a look at the graphics, campaigns, and visual work I'm most proud of.</p>
+          <span style="font-size:0.75rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:white;">View Work →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Community -->
+<section id="community">
+  <div class="community-inner">
+    <div class="section-header reveal">
+      <div>
+        <p class="section-label">Recognition</p>
+        <h2 class="section-title">Community & Awards</h2>
+      </div>
+    </div>
+
+    <div class="community-grid" style="grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+
+      <!-- Writing piece -->
+      <div class="reveal" style="grid-column: 1 / -1;">
+        <p style="font-family:'Playfair Display',serif; font-size:1.35rem; font-style:italic; line-height:1.7; color:var(--brown); margin-bottom:1.5rem;">
+          Community, to me, has always been something you build, not something you find.
+        </p>
+        <p style="font-size:0.95rem; line-height:1.85; font-weight:300; color:var(--brown-mid); margin-bottom:1rem;">
+          There's a well-documented shortage of third spaces in our cities and on our campuses: places that are neither home nor obligation, where people can simply exist together. I've felt that gap, and somewhere along the way I stopped waiting for someone else to fill it.
+        </p>
+        <p style="font-size:0.95rem; line-height:1.85; font-weight:300; color:var(--brown-mid); margin-bottom:1rem;">
+          Every event I've produced, every product I've sourced, every room I've set up, it's been an attempt to create that space. A place where a student who doesn't know anyone can walk in, laugh at a game show, get their hair taken care of, or grab a hot chocolate and feel, even for a few hours, like they belong somewhere. That's not a small thing. Belonging changes how people move through the world.
+        </p>
+        <p style="font-size:0.95rem; line-height:1.85; font-weight:300; color:var(--brown-mid);">
+          What I've learned is that community doesn't happen by accident. It takes someone willing to do the unglamorous work — the logistics, the follow-ups, the 2am run-of-show edits — so that other people can show up and just be present. The greatest recognition I've received is watching someone leave one of my events smiling, or hearing that a product I sourced made someone feel seen. But I've also been honored by my institution in ways I'm deeply grateful for.
+        </p>
+      </div>
+
+<!-- Award cards -->
+      <!-- Award cards -->
+      <div class="community-card reveal reveal-delay-1">
+        <div class="community-card-icon">🎓</div>
+        <h3 class="community-card-title">Graduating Senior Student Life Nominee</h3>
+        <p class="community-card-body">Nominated by Northeastern students and faculty in recognition of sustained contributions to student life and campus community — 2026.</p>
+      </div>
+
+      <div class="community-card reveal reveal-delay-2">
+        <div class="community-card-icon">🌸</div>
+        <h3 class="community-card-title">Women Who Empower — Social Impact</h3>
+        <p class="community-card-body">Awarded by the Northeastern University Advancement Office for demonstrated impact in community building and social engagement — 2025.</p>
+      </div>
+
+      <div class="community-card reveal reveal-delay-3">
+        <div class="community-card-icon">🔬</div>
+        <h3 class="community-card-title">Advancing Women in Science Scholarship</h3>
+        <p class="community-card-body">Scholarship recipient in recognition of academic achievement and commitment to uplifting women in STEM spaces — 2024.</p>
+      </div>
+
+      <div class="community-card reveal reveal-delay-4">
+        <div class="community-card-icon">🩷💚</div>
+        <h3 class="community-card-title">Fall 2024 Initiate of the Iota Gamma Chapter of Alpha Kappa Alpha Sorority, Incorporated</h3>
+        <p class="community-card-body">For my excellence in scholarship and service, I was granted the opportunity to become a member of Alpha Kappa Alpha Sorority Incorporated.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="contact-label reveal">Let's Work Together</p>
+    <h2 class="contact-heading reveal reveal-delay-1">
+      Let's build<br>something.
+    </h2>
+    <p class="contact-sub reveal reveal-delay-2">
+      Boston is full of artists, entrepreneurs, and cultural leaders who are ready to connect — they just need the right invitation and the right space.
+    </p>
+    <a href="mailto:ashleigh.chiwaya@gmail.com" class="contact-btn reveal reveal-delay-3">Send an Email</a>
+    <a href="https://www.linkedin.com/in/ashleigh-chiwaya-2b6566245/" target="_blank" class="contact-btn reveal reveal-delay-4" style="background: transparent; border: 2px solid rgba(242,232,213,0.4); color: var(--beige); margin-left: 1rem;">LinkedIn ↗</a>
+    <p class="contact-meta reveal" style="transition-delay:0.5s;">ashleigh.chiwaya@gmail.com &nbsp;·&nbsp; Northeastern University · Data Science & Psychology · Boston, MA</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span class="footer-name">Ashleigh Chiwaya</span>
+  <span class="footer-note">Event Producer · Portfolio 2025</span>
+</footer>
+
+<script>
+  // ── CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(calc(${mx}px - 50%), calc(${my}px - 50%))`;
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    ring.style.transform = `translate(calc(${rx}px - 50%), calc(${ry}px - 50%))`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Story — Ashleigh Chiwaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige:      #F2E8D5;
+    --beige-dark: #E8D9BF;
+    --beige-deep: #D4C4A0;
+    --pink:       #D4717A;
+    --pink-light: #EAA8AF;
+    --pink-pale:  #F5DDE0;
+    --green:      #4A7B5F;
+    --green-light:#7CAF8F;
+    --green-pale: #D6E8DC;
+    --brown:      #3A2E22;
+    --brown-mid:  #6B5744;
+    --text-muted: #8A7A6A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--beige); color: var(--brown); cursor: none; overflow-x: hidden; }
+
+  /* CURSOR */
+  .cursor { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; }
+  .cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); transform: translate(-50%,-50%); }
+  .cursor-ring { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--green); transform: translate(-50%,-50%); transition: transform 0.18s ease, width 0.2s, height 0.2s; position: absolute; top: 0; left: 0; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 3rem; transition: background 0.4s, padding 0.3s; }
+  nav.scrolled { background: rgba(242,232,213,0.94); backdrop-filter: blur(12px); padding: 0.9rem 3rem; box-shadow: 0 1px 24px rgba(58,46,34,0.07); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--brown); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown-mid); text-decoration: none; position: relative; transition: color 0.2s; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1.5px; background: var(--pink); transform: scaleX(0); transform-origin: right; transition: transform 0.3s ease; }
+  .nav-links a:hover { color: var(--brown); }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-links a.active { color: var(--brown); }
+  .nav-links a.active::after { transform: scaleX(1); background: var(--green); }
+
+  /* PAGE HERO */
+  .page-hero {
+    min-height: 55vh;
+    background: var(--brown);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: 'Story.';
+    position: absolute; bottom: -1rem; right: -1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 18vw; font-weight: 900; font-style: italic;
+    color: rgba(255,255,255,0.04); line-height: 1; user-select: none;
+  }
+  .page-hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-light); margin-bottom: 1.2rem; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s 0.2s forwards; }
+  .page-hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 6rem); font-weight: 900; line-height: 0.95; color: var(--beige); margin-bottom: 1.5rem; opacity: 0; transform: translateY(25px); animation: fadeUp 0.8s 0.35s forwards; }
+  .page-hero-title em { color: var(--pink); font-style: italic; }
+  .page-hero-sub { font-size: 1rem; font-weight: 300; color: rgba(242,232,213,0.65); max-width: 550px; line-height: 1.7; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s 0.5s forwards; }
+  .breadcrumb { position: absolute; top: 7rem; left: 3rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.1em; color: rgba(242,232,213,0.4); }
+  .breadcrumb a { color: rgba(242,232,213,0.4); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--beige); }
+
+  /* STORY BODY */
+  .story-body { padding: 7rem 3rem; max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: 7rem; align-items: start; }
+  .story-sticky { position: sticky; top: 8rem; }
+  .section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); margin-bottom: 0.8rem; }
+  .story-heading { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 3rem); font-weight: 700; line-height: 1.15; color: var(--brown); margin-bottom: 1.5rem; }
+  .story-heading em { color: var(--pink); font-style: italic; }
+  .story-sub { font-size: 0.95rem; line-height: 1.75; font-weight: 300; color: var(--brown-mid); margin-bottom: 2.5rem; }
+  .story-back { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown-mid); text-decoration: none; transition: color 0.2s; cursor: none; }
+  .story-back:hover { color: var(--pink); }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: grid; grid-template-columns: 2px 1fr; gap: 2.5rem; padding-bottom: 4rem; }
+  .timeline-line { background: var(--beige-deep); position: relative; }
+  .timeline-dot { position: absolute; top: 0.4rem; left: 50%; transform: translateX(-50%); width: 14px; height: 14px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px var(--beige), 0 0 0 6px var(--pink-light); }
+  .timeline-content { padding-top: 0.2rem; }
+  .timeline-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem; }
+  .timeline-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--brown); margin-bottom: 0.8rem; line-height: 1.2; }
+  .timeline-body { font-size: 0.92rem; line-height: 1.75; font-weight: 300; color: var(--brown-mid); }
+  .timeline-tag { display: inline-block; margin-top: 1rem; padding: 0.3rem 0.8rem; background: var(--green-pale); color: var(--green); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* QUOTE BREAK */
+  .quote-break { background: var(--pink); padding: 6rem 3rem; text-align: center; }
+  .quote-break blockquote { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-style: italic; font-weight: 400; color: white; max-width: 800px; margin: 0 auto; line-height: 1.5; }
+  .quote-break cite { display: block; margin-top: 1.5rem; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-style: normal; }
+
+  /* FOOTER */
+  footer { background: var(--brown); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--beige-dark); }
+  .footer-note { font-size: 0.75rem; color: rgba(242,232,213,0.35); letter-spacing: 0.08em; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    .story-body { grid-template-columns: 1fr; gap: 3rem; }
+    .story-sticky { position: static; }
+    nav, .page-hero, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .story-body { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">AC</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">Home</a></li>
+    <li><a href="marketing.html">My Work</a></li>
+    <li><a href="story.html" class="active">Story</a></li>
+    <li><a href="nuly-rootd.html">Nuly Root'd</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Story</div>
+  <p class="page-hero-eyebrow">Background & Experience</p>
+  <h1 class="page-hero-title">The experience<br>behind the <em>events.</em></h1>
+  <p class="page-hero-sub">Every layer of my background feeds directly into how I produce — from startup co-founder to student leader to community builder.</p>
+</div>
+
+<div class="story-body">
+  <div class="story-sticky reveal">
+    <p class="section-label">My Journey</p>
+    <h2 class="story-heading">Built from<br>the ground <em>up.</em></h2>
+    <p class="story-sub">Bringing people together has always been my thing. Over the years, I've intentionally built skills around research, entrepreneurship, leadership, strategy, not to pivot away from it, but to get better at it. Everything I do feeds back into one purpose: advancing communities through meaningful, well-produced experiences.</p>
+    <p class="story-sub">To the side are an introduction of my journey. I'm always learning, and I bring that same openness to every project I take on.</p>
+    <a href="marketing.html" class="story-back">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11 7H3M6 4L3 7l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Portfolio
+    </a>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <p class="timeline-label">The Beginning</p>
+        <h3 class="timeline-title">Northeastern University — Data Science & Psychology</h3>
+        <p class="timeline-body">Event production has been a part of my life since high school, where I served as Student Activities Chair, All-School President, and Freshman Representative for the Black Student Association. It was always a passion, something I did alongside my academics, not instead of them. Academically, I chose Data Science and Psychology because I believe deeply in understanding how people work: their behavior, their motivations, and how they interact with one another. I wanted skills that let me quantify those questions, not just feel them. That combination is the foundation for every event I've ever curated.</p>
+        <span class="timeline-tag">2021 — Present</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <p class="timeline-label">Community First</p>
+        <h3 class="timeline-title">4+ Years of Event Production at NU and Across Boston</h3>
+        <p class="timeline-body">I've always been a strong advocate for women's rights and equity for marginalized communities, and from my very first year at Northeastern, that meant showing up inside cultural organizations and making things happen. From coordinating intimate gatherings like community picnics to leading large-scale productions bringing hundreds of people together, I've grown across every dimension of event work. What has made that growth possible is the network I've built, not just within Northeastern, but across the entire city of Boston. By engaging with organizations, creators, and small businesses well beyond campus, I've been able to pull from a much richer pool for every event I produce. Pitch competitions, game shows, pop-up shops, cross-university collaborations, each one taught me something new about what it takes to create a space where people feel they belong.</p>
+        <span class="timeline-tag">Production · Logistics · Hosting</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <p class="timeline-label">Entrepreneurship</p>
+        <h3 class="timeline-title">Co-Founded Nuly Root'd</h3>
+        <p class="timeline-body">Recognizing a gap in beauty essentials for students of color on Boston campuses, my co-founder Naomi and I built Nuly Root'd from the ground up. We conducted audience research across universities, spoke directly with customers, pitched to investors, and refined our model based on real-world feedback. This experience trained me to think like a researcher, act like a builder, and communicate like a leader.</p>
+        <span class="timeline-tag">Research · Pitching · Community</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <p class="timeline-label">Milestone</p>
+        <h3 class="timeline-title">Husky Startup Challenge and $20K Raised</h3>
+        <p class="timeline-body">Nuly Root'd competed in Northeastern's Entrepreneurship Club's Husky Startup Challenge, where we won the social media competition and received $500 to put directly toward the startup. From there, we expanded our pitch circuit from Northeastern to Yale, took on grant writing, and through a combination of competitions and scholarships, raised over $20,000 to support our mission. We continue developing the venture as Northeastern Sherman Venture Co-ops in collaboration with the Office of Diversity, Equity, and Inclusion.</p>
+        <span class="timeline-tag">$20K Raised · Venture Co-op · DEI Partner</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <p class="timeline-label">Under Pressure</p>
+        <h3 class="timeline-title">Leading at Every Level, All at Once</h3>
+        <p class="timeline-body">My senior year, I worked at State Street as a Product Manager for a fintech company they had acquired, bringing product and program management experience to everything I do. At the same time, I have been Vice President of the Iota Gamma chapter of Alpha Kappa Alpha Sorority, Incorporated, President of Northeastern's National Panhellenic Council overseeing nine fraternities and sororities, and Upperclassmen Representative for the Student Association. I am still a co-founder. I have chaired large-scale events while managing budgets ranging from $10,000 to $30,000. Holding multiple leadership positions simultaneously, across completely different organizations and timelines, has put my coordination skills under real pressure. That is exactly where I have grown the most, and how I know I can execute at the highest level.</p>
+        <span class="timeline-tag">Leadership · Program Management · Budgeting</span>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal reveal-delay-3">
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <p class="timeline-label">Looking Forward</p>
+        <h3 class="timeline-title">The Next Chapter in Boston</h3>
+        <p class="timeline-body">As I approach graduation, some of the networks I've built will shift from day-to-day collaboration to something more connective: being the person who says, "this is someone you should meet for your event." I am actively looking for the next opportunity to keep producing here in Boston, in spaces that bring people together and make them feel like they belong. I believe Boston has a real shortage of third spaces, and I want to help change that. There are so many small businesses and community creators who just need the right connection to an event or an opportunity, and I want to be the one who bridges those networks. The events I want to build are ones that make the city feel smaller, warmer, and more alive for the people who live in it.</p>
+        <span class="timeline-tag">Community · Boston · What's Next</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="quote-break">
+  <blockquote>
+    "I am ready to help build the kind of spaces and moments that make Boston's communities come alive."
+    <cite>Ashleigh Chiwaya</cite>
+  </blockquote>
+</div>
+
+<footer>
+  <span class="footer-name">Ashleigh Chiwaya</span>
+  <span class="footer-note">Event Producer · Portfolio 2025</span>
+</footer>
+
+<script>
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(calc(${mx}px - 50%), calc(${my}px - 50%))`;
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    ring.style.transform = `translate(calc(${rx}px - 50%), calc(${ry}px - 50%))`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

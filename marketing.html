@@ -1,0 +1,667 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing & PR — Ashleigh Chiwaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige:       #F2E8D5;
+    --beige-dark:  #E8D9BF;
+    --beige-deep:  #D4C4A0;
+    --pink:        #D4717A;
+    --pink-light:  #EAA8AF;
+    --pink-pale:   #F5DDE0;
+    --green:       #4A7B5F;
+    --green-light: #7CAF8F;
+    --green-pale:  #D6E8DC;
+    --brown:       #3A2E22;
+    --brown-mid:   #6B5744;
+    --text-muted:  #8A7A6A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--beige); color: var(--brown); cursor: none; overflow-x: hidden; }
+
+  /* CURSOR */
+  .cursor { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; }
+  .cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); transform: translate(-50%,-50%); }
+  .cursor-ring { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--green); transform: translate(-50%,-50%); transition: transform 0.18s ease, width 0.2s, height 0.2s; position: absolute; top: 0; left: 0; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 3rem; transition: background 0.4s, padding 0.3s; }
+  nav.scrolled { background: rgba(242,232,213,0.94); backdrop-filter: blur(12px); padding: 0.9rem 3rem; box-shadow: 0 1px 24px rgba(58,46,34,0.07); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--brown); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown-mid); text-decoration: none; position: relative; transition: color 0.2s; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1.5px; background: var(--pink); transform: scaleX(0); transform-origin: right; transition: transform 0.3s ease; }
+  .nav-links a:hover { color: var(--brown); }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+  .nav-links a.active { color: var(--brown); }
+
+  /* PAGE HERO */
+  .page-hero { min-height: 55vh; background: var(--brown); display: flex; flex-direction: column; justify-content: flex-end; padding: 8rem 3rem 5rem; position: relative; overflow: hidden; }
+  .page-hero::before { content: 'PR.'; position: absolute; bottom: -2rem; right: -1rem; font-family: 'Playfair Display', serif; font-size: 22vw; font-weight: 900; font-style: italic; color: rgba(255,255,255,0.035); line-height: 1; user-select: none; }
+  .breadcrumb { position: absolute; top: 7rem; left: 3rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.73rem; letter-spacing: 0.1em; color: rgba(242,232,213,0.35); }
+  .breadcrumb a { color: rgba(242,232,213,0.35); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--beige); }
+  .hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pink-light); margin-bottom: 1.2rem; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 6rem); font-weight: 900; line-height: 0.95; color: var(--beige); margin-bottom: 1.5rem; opacity: 0; transform: translateY(25px); animation: fadeUp 0.8s 0.35s forwards; }
+  .hero-title em { color: var(--pink); font-style: italic; }
+  .hero-sub { font-size: 1rem; font-weight: 300; color: rgba(242,232,213,0.6); max-width: 560px; line-height: 1.75; opacity: 0; transform: translateY(20px); animation: fadeUp 0.8s 0.5s forwards; }
+
+  /* INTRO */
+  .intro-bar { background: var(--pink); padding: 2.5rem 3rem; }
+  .intro-bar p { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; color: white; max-width: 900px; line-height: 1.55; }
+
+  /* ALTERNATING WORK ITEMS */
+  .work-section { padding: 6rem 3rem 0; }
+  .work-item {
+    max-width: 1300px; margin: 0 auto 7rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .work-item.reverse { direction: rtl; }
+  .work-item.reverse > * { direction: ltr; }
+  .work-photo {
+    aspect-ratio:1/1;
+    background: var(--beige-dark);
+    border: 2px dashed var(--beige-deep);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.7rem; position: relative; overflow: hidden;
+    transition: border-color 0.25s, background 0.25s; cursor: none;
+  }
+  .work-photo:hover { border-color: var(--pink-light); background: var(--pink-pale); }
+  .work-photo-icon { font-size: 2.2rem; opacity: 0.35; }
+  .work-photo-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .work-photo-hint { font-size: 0.7rem; color: var(--text-muted); opacity: 0.6; text-align: center; padding: 0 1rem; }
+  .work-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .work-photo img ~ * { display: none; }
+
+  /* GALLERY PHOTO (multi-image) */
+  .work-photo.gallery-photo { padding: 0; background: #000; border-color: var(--beige-deep); }
+  .work-photo.gallery-photo:hover { border-color: var(--pink-light); background: #000; }
+  .gallery-slides { position: absolute; inset: 0; }
+  .gallery-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+  .gallery-slide.active { opacity: 1; }
+  .gallery-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 3; }
+  .gallery-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none; cursor: pointer; transition: background 0.2s; padding: 0; }
+  .gallery-dot.active { background: #fff; }
+  .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; background: rgba(0,0,0,0.35); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .gallery-nav:hover { background: rgba(0,0,0,0.65); }
+  .gallery-nav.prev { left: 10px; }
+  .gallery-nav.next { right: 10px; }
+
+  /* VIDEO WORK PHOTO */
+  .work-photo.video-photo { padding: 0; background: #000; border-color: var(--beige-deep); cursor: pointer; }
+  .work-photo.video-photo:hover { border-color: var(--pink-light); background: #000; }
+  .work-photo.video-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .work-video-overlay {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.05) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 1.2rem;
+    opacity: 1; transition: opacity 0.3s;
+  }
+  .work-photo.video-photo.playing .work-video-overlay { opacity: 0; pointer-events: none; }
+  .work-photo.video-photo.playing video { pointer-events: auto; cursor: auto; }
+  .work-video-play-btn {
+    align-self: flex-start;
+    background: #fff; color: #111; border: none; border-radius: 20px;
+    padding: 0.45rem 1.1rem; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: background 0.2s, transform 0.15s; margin-bottom: 0.5rem;
+  }
+  .work-video-play-btn:hover { background: var(--beige); transform: scale(1.04); }
+  .work-video-credit { font-size: 0.68rem; color: rgba(255,255,255,0.55); letter-spacing: 0.08em; }
+
+  .work-item-num { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; font-style: italic; color: var(--beige-deep); line-height: 1; margin-bottom: 0.5rem; }
+  .work-item-tag { display: inline-block; padding: 0.3rem 0.8rem; background: var(--green-pale); color: var(--green); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+  .work-item-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--brown); line-height: 1.2; margin-bottom: 1rem; }
+  .work-item-desc {
+    font-size: 0.95rem; line-height: 1.75; font-weight: 300; color: var(--brown-mid);
+    border-left: 3px solid var(--pink-light);
+    padding-left: 1.2rem;
+    font-style: italic;
+  }
+
+  /* DIVIDER */
+  .work-divider { max-width: 1300px; margin: 0 auto 7rem; height: 1px; background: var(--beige-deep); }
+
+  /* ── SHARED SLIDER STYLES ── */
+  .slider-section { padding: 8rem 0; overflow: hidden; }
+  .slider-section.dark-slider  { background: var(--brown); }
+  .slider-section.pink-slider  { background: var(--pink); }
+
+  .slider-inner { padding: 0 3rem; margin-bottom: 3rem; }
+  .dark-slider .section-label  { color: var(--pink-light); }
+  .dark-slider .section-title  { color: var(--beige); }
+  .dark-slider .section-sub    { color: rgba(242,232,213,0.5); }
+  .pink-slider .section-label  { color: rgba(255,255,255,0.7); }
+  .pink-slider .section-title  { color: #fff; }
+  .pink-slider .section-sub    { color: rgba(255,255,255,0.7); }
+
+  .section-sub { font-size: 0.92rem; font-weight: 300; line-height: 1.6; margin-top: 0.8rem; max-width: 500px; }
+
+  .slider-track-wrapper { position: relative; }
+  .slider-track {
+    display: flex; gap: 1.5rem;
+    padding: 0 3rem;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    scrollbar-width: none; -ms-overflow-style: none;
+    scroll-behavior: smooth;
+  }
+  .slider-track::-webkit-scrollbar { display: none; }
+
+  /* ── PHOTO SLIDE ITEMS ── */
+  .slide-item {
+    flex: 0 0 320px; scroll-snap-align: start;
+    aspect-ratio: 3/4;
+    background: rgba(255,255,255,0.05);
+    border: 2px dashed rgba(255,255,255,0.12);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.6rem; position: relative; overflow: hidden;
+    transition: border-color 0.25s, background 0.25s; cursor: none;
+  }
+  .slide-item:hover { border-color: var(--pink-light); background: rgba(212,113,122,0.1); }
+  .slide-item-icon { font-size: 1.6rem; opacity: 0.25; }
+  .slide-item-num  { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; color: rgba(242,232,213,0.2); }
+  .slide-item img  { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .slide-item img ~ * { display: none; }
+
+  /* ── VIDEO SLIDE ITEMS ── */
+  .video-slide-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: #000;
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+
+  .video-slide-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+
+  /* Hover info overlay */
+  .video-hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.92) 0%,
+      rgba(0,0,0,0.5) 55%,
+      rgba(0,0,0,0.1) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    padding: 1.25rem;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: 2;
+  }
+
+  .video-slide-item:hover .video-hover-overlay { opacity: 1; }
+
+  .video-overlay-content {
+    transform: translateY(12px);
+    transition: transform 0.35s ease;
+    width: 100%;
+  }
+  .video-slide-item:hover .video-overlay-content { transform: translateY(0); }
+
+  .video-tag {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--beige);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 0.2rem 0.65rem;
+    margin-bottom: 0.5rem;
+  }
+  .video-title {
+    font-size: 1rem; font-weight: 700;
+    color: #fff; margin: 0.3rem 0 0.4rem; line-height: 1.3;
+  }
+  .video-desc {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5; margin-bottom: 0.75rem;
+  }
+  .video-play-btn {
+    background: #fff;
+    color: #111;
+    border: none; border-radius: 20px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+  }
+  .video-play-btn:hover { background: var(--beige); transform: scale(1.04); }
+
+  /* When playing — hide overlay, expose video controls */
+  .video-slide-item.playing .video-hover-overlay { display: none; }
+  .video-slide-item.playing video {
+    pointer-events: auto;
+    cursor: auto;
+  }
+
+  /* ── SLIDER CONTROLS ── */
+  .slider-controls { display: flex; gap: 1rem; padding: 2.5rem 3rem 0; }
+  .slider-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    background: transparent; color: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    cursor: none; transition: background 0.2s, border-color 0.2s;
+    font-size: 1.1rem;
+  }
+  .slider-btn:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.6); }
+  .pink-slider .slider-btn { border-color: rgba(255,255,255,0.4); color: #fff; }
+  .pink-slider .slider-btn:hover { background: rgba(255,255,255,0.25); }
+
+  /* FOOTER */
+  footer { background: var(--brown); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--beige-dark); }
+  .footer-note { font-size: 0.75rem; color: rgba(242,232,213,0.35); letter-spacing: 0.08em; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.12s; }
+  .reveal-delay-2 { transition-delay: 0.24s; }
+
+  @media (max-width: 900px) {
+    .work-item, .work-item.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2rem; }
+    nav, .page-hero, .intro-bar, .work-section, .slider-inner, .slider-controls, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .slider-track { padding-left: 1.5rem; }
+    .slide-item { flex: 0 0 260px; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor">
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">AC</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">Home</a></li>
+    <li><a href="marketing.html" class="active">My Work</a></li>
+    <li><a href="story.html">Story</a></li>
+    <li><a href="nuly-rootd.html">Nuly Root'd</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> Marketing & PR</div>
+  <p class="hero-eyebrow">Program Chair · PR Chair · Creative Work</p>
+  <h1 class="hero-title">Events Produced &amp;<br><em> Marketing</em></h1>
+  <p class="hero-sub">I've had the pleasure of serving as both Program Chair and PR Chair across many of my roles. Here are some of my favorite graphics, campaigns, and visual work for the events I also coordinated.</p>
+</div>
+
+
+
+<!-- ALTERNATING WORK ITEMS -->
+
+  <!-- HOT CHOCOLATE — video work photo -->
+<div class="work-item reverse reveal">
+  <div class="work-photo video-photo" id="hotChocPhoto">
+    <iframe 
+    src="https://www.youtube.com/embed/_6OX_HtHCLs" 
+    title="Hot Chocolate Reel"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    style="position: absolute; inset: 0; width:100%; height:100%; border-radius: inherit;">
+  </iframe>
+  </div>
+  <div class="work-text">
+      <div class="work-item-num">01</div>
+      <span class="work-item-tag">Event Production  · Operations Management  ·  Leadership Development </span>
+      <h3 class="work-item-title">Hot Chocolate</h3>
+      <p class="work-item-desc">As lead producer for our annual Valentine's game show, Hot Chocolate, I oversaw concept development, logistics, vendor management, and event programming for one of the largest midweek community events of the year — all within a $3,000 budget over three months. The core challenge was designing an experience that converted passive observers into active participants. When key orders were delayed and logistics shifted, I worked with our university finance board to adapt quickly and keep the project on track. I also trained incoming members and documented processes to ensure the program's long-term sustainability.
+        The result was the highest-attended Hot Chocolate event in four years (over 300 students and we had enough Hot Chocolate for them!), drawing students from across the Boston academic community, including attendees from Boston University, Harvard and Brown, and serving as a successful leadership transition for the organization. To the side is one of the Instagram reels produced as part of our two-month campaign, designed to comedically deliver everything our audience needed to know while building anticipation and priming them to engage on the night of the event.</p>
+    </div>
+  </div>
+  <div class="work-divider"></div>
+
+  <div class="work-section">
+
+    <div class="work-item reveal">
+      <div class="work-photo">
+        <img src="MealsonaBudget.png" alt="Building Balanced Meals on a Budget" style="object-fit: contain;">
+        <div class="work-photo-icon">🖼️</div>
+        <div class="work-photo-label">Add Image</div>
+        <div class="work-photo-hint">Place an &lt;img&gt; tag inside this div</div>
+      </div>
+      <div class="work-text">
+        <div class="work-item-num">02</div>
+        <span class="work-item-tag"> Cross-Institutional Partnership · Graphic Design ·  Resource Facilitation</span>
+        <h3 class="work-item-title">Building Balanced Meals on a Budget</h3>
+        <p class="work-item-desc">In collaboration with Northeastern University's Health and Counseling Services, registered dietitians, and the Center for Intercultural Engagement, I co-produced a "Building Balanced Meals on a Budget" workshop that brought together distinct campus communities around a shared goal. The program covered practical nutrition skills, meal prepping, smart grocery shopping, and building affordable recipes students could realistically maintain, guided by credentialed dietitians who led the session and fielded questions in real time. The challenge was identifying partners whose missions aligned closely enough to create something more meaningful than either organization could offer alone, then coordinating across institutions to execute it seamlessly.
+          The result was an event that extended our reach beyond our immediate community, connecting students who may not have otherwise engaged with our organization to resources that directly impacted their daily lives.</p>
+      </div>
+    </div>
+    <div class="work-divider"></div>
+  
+
+
+
+
+  <!-- FDOC — gallery photo (two images) -->
+  <div class="work-item reveal">
+    <div class="work-photo gallery-photo" id="fdocGallery">
+      <div class="gallery-slides">
+        <div class="gallery-slide active"><img src="FDOC1.jpeg" alt="FDOC Fit Check 1"></div>
+        <div class="gallery-slide"><img src="FDOC2.jpeg" alt="FDOC Fit Check 2"></div>
+      </div>
+      <button class="gallery-nav prev" aria-label="Previous">‹</button>
+      <button class="gallery-nav next" aria-label="Next">›</button>
+      <div class="gallery-dots">
+        <button class="gallery-dot active" data-index="0"></button>
+        <button class="gallery-dot" data-index="1"></button>
+      </div>
+    </div>
+    <div class="work-text">
+      <div class="work-item-num">03</div>
+      <span class="work-item-tag">Brand Activation · Partnerships · Community Building · Legacy </span>
+      <h3 class="work-item-title">First Day of School Pictures with Nuly Root'd</h3>
+      <p class="work-item-desc">To position Nuly Root'd in front of its target market, I identified an untapped opportunity in Northeastern's earliest start date, a moment when students are most visible, most styled, and most active on social media. I initiated and coordinated the first-ever collaboration between the Northeastern Black Student Association and the Northeastern African Student Association to co-host a "Black to School" first day of school fit check, two organizations that had never formally worked together before. I designed the flyers, coordinated photographers from multiple schools to maximize diverse student representation, and structured the event to encourage tagging Nuly Root'd — strategically timed so that as one of the earliest universities to start, our content would seed the algorithm ahead of surrounding campuses and pull in engagement from their student bodies as school began.
+        What started as a brand activation grew into an annual event, now one of the most anticipated on campus, drawing students from neighboring universities and, most recently, Northeastern President Joseph Aoun as an attendee. Beyond the visibility, the collaboration I initiated between two previously unconnected cultural organizations has since become a recurring partnership, creating lasting institutional value that outlived the original campaign.</p>
+    </div>
+  </div>
+  <div class="work-divider"></div>
+
+  <div class="work-item reverse reveal">
+    <div class="work-photo">
+      <img src="Stepfest.jpeg" alt="Stepfest" style="object-fit: contain;">
+      <div class="work-photo-icon">🖼️</div>
+      <div class="work-photo-label">Add Image</div>
+      <div class="work-photo-hint">Place an &lt;img&gt; tag inside this div</div>
+    </div>
+    <div class="work-text">
+      <div class="work-item-num">04</div>
+      <span class="work-item-tag">Large-Scale Event Production ·  Team Delegation ·  Operational Leadership</span>
+      <h3 class="work-item-title">StepFest</h3>
+      <p class="work-item-desc">As part of a three-member chapter, I was integral in organizing, participating and  producing, the Illustrios Iota Gamma Chapter of Alpha Kappa Alpha Sorority, Inc., New England Stepfest, a full-scale Step competition managed on a $30,000 budget encompassing a keynote speaker, headliner, DJ, and multiple dance teams. Every element of the production — vendor coordination, talent booking, marketing, logistics, and programming — is handled entirely in-house. This year we expanded the event to include a pre-show picnic, designed to bring in members and supporters who wouldn't be on stage and deepen community investment in the event as a whole. What makes this particularly demanding is the scale relative to the team size — with only three people accountable for everything, clear delegation, consistent communication, and proactive problem-solving aren't just helpful, they're essential. Bi-weekly check-ins, early flagging of concerns, and knowing when to ask for help have been as important to the outcome as any single production decision. I also participate as a performer in the step show itself, giving me a dual perspective as both a producer and a member of the audience experience I'm responsible for creating.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- INTRO QUOTE BAR -->
+<div class="intro-bar">
+  <p>"Good marketing doesn't just announce something — it makes people feel like they were already waiting for it. !"</p>
+</div>
+
+<!-- PHOTO GALLERY SLIDER -->
+<div class="slider-section dark-slider">
+  <div class="slider-inner">
+    <p class="section-label">Quick Look</p>
+    <h2 class="section-title">What else do you do, Ashleigh??</h2>
+    <p class="section-sub">I'm glad you asked! Feel free to peruse through a selection of additional graphics, posts, and visual work that I have made throughout my collegiate experience.</p>
+  </div>
+
+  <div class="slider-track-wrapper">
+    <div class="slider-track" id="sliderTrack">
+      <div class="slide-item"><img src="Visionboard.jpeg" alt="Vision Board Workshop"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 01</div></div>
+      <div class="slide-item"><img src="51years.jpeg" alt="51 Years of the Iota Gamma Chapter"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 02</div></div>
+      <div class="slide-item"><img src="Popupshopflier.png" alt="Nuly Root'd Pop Up Shop Flier"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 03</div></div>
+      <div class="slide-item"><img src="MeettheD9.png" alt="Meet The Divine 9"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 04</div></div>
+      <div class="slide-item"><img src="KlosetSwap.jpeg" alt="Kloset Swap"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 05</div></div>
+      <div class="slide-item"><img src="SistersKeeperPicnic.png" alt="My Sisters Keeper Picnic"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 06</div></div>
+      <div class="slide-item"><img src="Auxgod.jpeg" alt="Aux God"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 07</div></div>
+      <div class="slide-item"><img src="2.png" alt="Cleanup Mission Hill"><div class="slide-item-icon">🖼️</div><div class="slide-item-num">Gallery 08</div></div>
+    </div>
+  </div>
+
+  <div class="slider-controls">
+    <button class="slider-btn" id="sliderPrev" aria-label="Previous">←</button>
+    <button class="slider-btn" id="sliderNext" aria-label="Next">→</button>
+  </div>
+</div>
+
+<!-- VIDEO SLIDER SECTION — pink background -->
+<div class="slider-section pink-slider">
+  <div class="slider-inner">
+    <p class="section-label">Video Evidence</p>
+    <h2 class="section-title">Moments in the Motion</h2>
+    <p class="section-sub">Highlights, behind-the-scenes footage, ads, and community moments.</p>
+  </div>
+
+  <div class="slider-track-wrapper">
+    <div class="slider-track" id="videoSliderTrack">
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="C4Crecap.mp4" type="video/mp4">
+          <source src="C4Crecap.mov" type="video/quicktime">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Recap</span>
+            <h3 class="video-title">Building Carepackages for the Carribean</h3>
+            <p class="video-desc">description</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: Ashleigh Chiwaya</div>
+      </div>
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="SisterlyPicnic.mp4" type="video/mp4">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Highlight</span>
+            <h3 class="video-title">My Sister's Keeper Picnic</h3>
+            <p class="video-desc">Describe what this video captures — the event, the moment, the story behind it.</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: Alex Charles </div>
+      </div>
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="HotChocolate2.mp4" type="video/mp4">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Highlight</span>
+            <h3 class="video-title">Hot Chocolate Recap</h3>
+            <p class="video-desc">Valentine's Day Gameshow I chaired and trihosted.</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: Caleb L.</div>
+      </div>
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="WomeninStem.mp4" type="video/mp4">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Highlight</span>
+            <h3 class="video-title">Women in Stem Brunch</h3>
+            <p class="video-desc">Description.</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: Ashleigh Chiwaya.</div>
+      </div>
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="Selfdefence.mp4" type="video/mp4">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Highlight</span>
+            <h3 class="video-title">Self Defense Course with NUPD</h3>
+            <p class="video-desc">Describe what this video captures — the event, the moment, the story behind it.</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: Ashleigh Chiwaya.</div>
+      </div>
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="LoveislandWP.mp4" type="video/mp4">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Highlight</span>
+            <h3 class="video-title">Love Island Watch Party</h3>
+            <p class="video-desc">I got a text! The only place you need to be Tuesday nights of Summer '25 is Ashleigh's Love Island Watch Party!</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: @talkinitout.</div>
+      </div>
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="ChezVous.mp4" type="video/mp4">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Highlight</span>
+            <h3 class="video-title">Chez Vous Advertisment</h3>
+            <p class="video-desc">Description.</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: Ashleigh Chiwaya.</div>
+      </div>
+
+      <div class="slide-item video-slide-item">
+        <video preload="metadata">
+          <source src="TTCKad.mp4" type="video/mp4">
+        </video>
+        <div class="video-hover-overlay">
+          <div class="video-overlay-content">
+            <span class="video-tag">🎥 Highlight</span>
+            <h3 class="video-title">Turbo Tax Ad</h3>
+            <p class="video-desc">I am a student ambassador for Intuit TurboTax and Credit Karma. This is one of my ads TTCK reposted.</p>
+            <button class="video-play-btn">▶ Play Video</button>
+          </div>
+        </div>
+        <div class="video-credit">Made by: Ashleigh Chiwaya.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="slider-controls">
+    <button class="slider-btn" id="videoPrev" aria-label="Previous">←</button>
+    <button class="slider-btn" id="videoNext" aria-label="Next">→</button>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-name">Ashleigh Chiwaya</span>
+  <span class="footer-note">Event Producer · Portfolio 2025</span>
+</footer>
+
+<script>
+  // ── Cursor ──
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(calc(${mx}px - 50%), calc(${my}px - 50%))`;
+  });
+  (function animateRing() {
+    rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+    ring.style.transform = `translate(calc(${rx}px - 50%), calc(${ry}px - 50%))`;
+    requestAnimationFrame(animateRing);
+  })();
+
+  // ── Nav scroll ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  // ── Scroll reveal ──
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ── Photo slider ──
+  const track = document.getElementById('sliderTrack');
+  const slideW = () => track.querySelector('.slide-item').offsetWidth + 24;
+  document.getElementById('sliderNext').addEventListener('click', () => track.scrollBy({ left:  slideW() * 2, behavior: 'smooth' }));
+  document.getElementById('sliderPrev').addEventListener('click', () => track.scrollBy({ left: -slideW() * 2, behavior: 'smooth' }));
+
+  // ── Video slider controls ──
+  const videoTrack = document.getElementById('videoSliderTrack');
+  const videoSlideW = () => videoTrack.querySelector('.slide-item').offsetWidth + 24;
+  document.getElementById('videoNext').addEventListener('click', () => videoTrack.scrollBy({ left:  videoSlideW(), behavior: 'smooth' }));
+  document.getElementById('videoPrev').addEventListener('click', () => videoTrack.scrollBy({ left: -videoSlideW(), behavior: 'smooth' }));
+
+  // ── Video play buttons (slider) ──
+  document.querySelectorAll('.video-play-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const slideItem = btn.closest('.video-slide-item');
+      const video     = slideItem.querySelector('video');
+      slideItem.classList.add('playing');
+      video.controls = true;
+      video.play();
+      const restore = () => {
+        slideItem.classList.remove('playing');
+        video.controls = false;
+      };
+      video.addEventListener('pause',  restore, { once: true });
+      video.addEventListener('ended',  restore, { once: true });
+    });
+  });
+
+
+  // ── FDOC Gallery ──
+  (function initGallery(galleryId) {
+    const gallery = document.getElementById(galleryId);
+    if (!gallery) return;
+    const slides = gallery.querySelectorAll('.gallery-slide');
+    const dots   = gallery.querySelectorAll('.gallery-dot');
+    let current  = 0;
+
+    function goTo(index) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    gallery.querySelector('.gallery-nav.prev').addEventListener('click', e => { e.stopPropagation(); goTo(current - 1); });
+    gallery.querySelector('.gallery-nav.next').addEventListener('click', e => { e.stopPropagation(); goTo(current + 1); });
+    dots.forEach(dot => dot.addEventListener('click', e => { e.stopPropagation(); goTo(+dot.dataset.index); }));
+
+    // Auto-advance every 4s
+    setInterval(() => goTo(current + 1), 4000);
+  })('fdocGallery');
+</script>
+</body>
+</html>
